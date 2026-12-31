@@ -730,7 +730,13 @@ const runOncePerBatch = () => {
         updateResteemVisibility();
 
         const newLang = detectUserLanguage();
-        if (newLang && newLang !== USER_LANGUAGE) USER_LANGUAGE = newLang;
+        if (newLang && newLang !== USER_LANGUAGE) {
+            if (USER_LANGUAGE) {
+                document.querySelectorAll('#past_payout').forEach(el => el.removeAttribute('id'));
+                document.querySelectorAll('#beneficiary-item').forEach(el => el.remove());
+            }
+            USER_LANGUAGE = newLang;
+        }
 
         if (typeof updatePayoutValue === 'function') {
             updatePayoutValue();
